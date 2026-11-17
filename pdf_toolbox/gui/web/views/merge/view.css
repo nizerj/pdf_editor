@@ -1,0 +1,37 @@
+/* Merge PDFs view: ordered file list. */
+.merge-container {
+  max-width: 680px;
+  width: 100%;
+  margin: 36px auto;
+  background: #181a1f;
+  border: 1px solid #282c34;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.merge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+.merge-item {
+  display: flex;
+  align-items: center;
+  background: #121316;
+  border: 1px solid #262930;
+  padding: 10px 12px;
+  border-radius: 6px;
+  gap: 10px;
+}
+.merge-item .path {
+  flex: 1;
+  font-size: 13px;
+  color: #d1d5db;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

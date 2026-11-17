@@ -1,0 +1,45 @@
+<div class="topbar">
+  <button class="btn" onclick="EditPages.open()">Open PDF</button>
+  <select class="select-top" id="ep-scope" title="Pages that rotate / crop / reset apply to">
+    <option value="page">Apply to: This page</option>
+    <option value="all">Apply to: All pages</option>
+  </select>
+  <div class="tool-group">
+    <button class="tool-btn" onclick="EditPages.rotate(-90)" title="Rotate 90&deg; counter-clockwise">&#8634; 90&deg;</button>
+    <button class="tool-btn" onclick="EditPages.rotate(90)" title="Rotate 90&deg; clockwise">&#8635; 90&deg;</button>
+  </div>
+  <button class="btn" onclick="EditPages.applyCrop()" title="Keep only the area selected with the mouse">Apply Crop</button>
+  <button class="btn" onclick="EditPages.resetCrop()" title="Show the full page again">Reset Crop</button>
+
+  <div class="spacer"></div>
+
+  <div class="tool-group">
+    <button class="tool-btn" onclick="EditPages.changeZoom(-0.25)">&#8722;</button>
+    <span id="ep-zoom" class="ep-indicator" style="cursor:pointer;" onclick="EditPages.resetZoom()" title="Click to reset zoom">100%</span>
+    <button class="tool-btn" onclick="EditPages.changeZoom(0.25)">&#43;</button>
+    <button class="tool-btn active" id="ep-fit" onclick="EditPages.fit()" title="Fit the whole page in the window">Fit</button>
+  </div>
+
+  <div class="tool-group">
+    <button class="tool-btn" onclick="EditPages.changePage(-1)">&#9664;</button>
+    <span id="ep-page" class="ep-indicator">0 / 0</span>
+    <button class="tool-btn" onclick="EditPages.changePage(1)">&#9654;</button>
+  </div>
+
+  <button class="btn primary" onclick="EditPages.save()">Save PDF</button>
+</div>
+
+<div class="workspace">
+  <div class="canvas-area" id="ep-canvas-area">
+    <div class="empty-state" id="ep-empty-state">
+      <p>Open a PDF to rotate its pages, or drag on a page to select the area to keep and crop it.</p>
+      <button class="btn primary" onclick="EditPages.open()">Select PDF File</button>
+    </div>
+    <div class="page-wrap" id="ep-page-wrap" style="display:none;">
+      <img id="ep-img" src="" alt="PDF Page" />
+      <div class="crop-overlay" id="ep-overlay">
+        <div class="crop-selection" id="ep-selection" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</div>

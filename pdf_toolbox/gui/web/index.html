@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PDF Toolbox</title>
+<!-- Page shell. The double-brace placeholders below are filled in by
+     pdf_toolbox/gui/html.py from app.css/app.js and the registered views. -->
+<style>
+{{STYLES}}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="brand">PDF TOOLBOX</div>
+{{NAV}}
+</div>
+
+<div class="main">
+{{VIEWS}}
+
+  <div class="status-bar" id="status-bar">Ready</div>
+</div>
+
+<script>
+{{SCRIPTS}}
+</script>
+</body>
+</html>

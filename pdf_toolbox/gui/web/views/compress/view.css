@@ -1,0 +1,68 @@
+/* Compress view: choose a file and a reduction level. */
+.compress-container {
+  max-width: 680px;
+  width: 100%;
+  margin: 36px auto;
+  background: #181a1f;
+  border: 1px solid #282c34;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cp-file {
+  background: #121316;
+  border: 1px solid #262930;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #d1d5db;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cp-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cp-level {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #121316;
+  border: 1px solid #262930;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cp-level:has(input:checked) {
+  border-color: #3b82f6;
+}
+.cp-level input {
+  margin-top: 3px;
+  accent-color: #3b82f6;
+}
+.cp-level b {
+  display: block;
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.cp-level span {
+  font-size: 12px;
+  color: #9da5b4;
+}
+.cp-note {
+  font-size: 12px;
+  color: #6b7280;
+}
+.cp-result {
+  font-size: 13px;
+  color: #e2e4e9;
+  user-select: text;
+}
+.cp-result:empty {
+  display: none;
+}

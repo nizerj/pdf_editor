@@ -1,0 +1,28 @@
+<div class="topbar">
+  <button class="btn" onclick="Compress.pick()">Select PDF</button>
+  <div class="spacer"></div>
+  <button class="btn primary" id="cp-run" onclick="Compress.run()">Compress &amp; Save PDF</button>
+</div>
+<div class="compress-container">
+  <div class="panel-title">File</div>
+  <div class="cp-file" id="cp-file">No PDF selected.</div>
+
+  <div class="panel-title">Reduction level</div>
+  <div class="cp-levels">
+    <label class="cp-level">
+      <input type="radio" name="cp-level" value="light" />
+      <div><b>Light</b><span>Lossless: removes unused data and recompresses everything. Looks exactly the same.</span></div>
+    </label>
+    <label class="cp-level">
+      <input type="radio" name="cp-level" value="medium" checked />
+      <div><b>Medium</b><span>Images reduced to 150 dpi (JPEG quality 75) and fonts trimmed to the characters used. Good for sharing.</span></div>
+    </label>
+    <label class="cp-level">
+      <input type="radio" name="cp-level" value="high" />
+      <div><b>High</b><span>Images reduced to 96 dpi (JPEG quality 50) and fonts trimmed. Smallest file; photos lose visible detail.</span></div>
+    </label>
+  </div>
+  <div class="cp-note">Text and drawings are never turned into images. For forms that will still be filled in, use Light.</div>
+
+  <div class="cp-result" id="cp-result"></div>
+</div>

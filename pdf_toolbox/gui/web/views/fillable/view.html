@@ -1,0 +1,120 @@
+<div class="topbar">
+  <button class="btn" onclick="openPdf()">Open PDF</button>
+  <div class="tool-group">
+    <button class="tool-btn active" id="tool-text" onclick="setTool('text')">Text Input</button>
+    <button class="tool-btn" id="tool-multiline" onclick="setTool('multiline')">Multiline</button>
+    <button class="tool-btn" id="tool-checkbox" onclick="setTool('checkbox')">Checkbox</button>
+    <button class="tool-btn" id="tool-image" onclick="setTool('image')" title="Drag a box (or click) on the page to place an image or SVG figure">Image</button>
+  </div>
+  <select class="select-top" id="default-style" onchange="onDefaultStyleChange(this.value)" title="Box appearance style">
+    <option value="blue">Style: Blue-ish</option>
+    <option value="discrete">Style: Discrete (Gray)</option>
+    <option value="plain">Style: Plain (Outline only)</option>
+    <option value="invisible">Style: Invisible</option>
+  </select>
+  <button class="btn" onclick="applyStyleToAll()" title="Apply selected style to all boxes">Apply Style to All</button>
+  <button class="btn" onclick="autoDetect()">Auto-Detect</button>
+  <button class="btn danger" onclick="clearPageFields()">Clear Page</button>
+
+  <div class="spacer"></div>
+
+  <div class="tool-group">
+    <button class="tool-btn" onclick="changeZoom(-0.25)">&#8722;</button>
+    <span id="zoom-indicator" style="font-size:12px; min-width:48px; text-align:center; color:#e2e4e9; cursor:pointer;" onclick="resetZoom()" title="Click to reset zoom">100%</span>
+    <button class="tool-btn" onclick="changeZoom(0.25)">&#43;</button>
+    <button class="tool-btn" id="fit-btn" onclick="fitToPage()" title="Fit the whole page in the window">Fit</button>
+  </div>
+
+  <div class="tool-group">
+    <button class="tool-btn" onclick="changePage(-1)">&#9664;</button>
+    <span id="page-indicator" style="font-size:12px; min-width:54px; text-align:center; color:#e2e4e9;">0 / 0</span>
+    <button class="tool-btn" onclick="changePage(1)">&#9654;</button>
+  </div>
+
+  <button class="btn primary" onclick="saveFillable()">Export PDF</button>
+</div>
+
+<div class="workspace">
+  <div class="canvas-area" id="canvas-area">
+    <div class="empty-state" id="empty-state">
+      <p>Open an unfillable PDF and drag on the page to draw form boxes.</p>
+      <button class="btn primary" onclick="openPdf()">Select PDF File</button>
+    </div>
+    <div class="page-wrap" id="page-wrap" style="display:none;">
+      <img id="pdf-img" src="" alt="PDF Page" />
+      <div id="overlay"></div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="panel-title">Field Properties</div>
+    <div id="no-selection" style="font-size:12px; color:#6b7280;">
+      Click any box on the page to edit its properties, or drag on the page to create one.
+      <p class="help-text">Boxes with the same name and type are <b>linked</b>: filling one fills all of them.</p>
+      <div class="shortcut-help">
+        <div class="panel-subtitle">Keyboard shortcuts</div>
+        <dl>
+          <dt>Del</dt><dd>Delete selected box</dd>
+          <dt>Ctrl+C / Ctrl+X</dt><dd>Copy / cut box</dd>
+          <dt>Ctrl+V</dt><dd>Paste a copy (new name)</dd>
+          <dt>Ctrl+Shift+V</dt><dd>Paste a linked copy (fills together)</dd>
+          <dt>Ctrl+D</dt><dd>Duplicate box</dd>
+          <dt>Ctrl+Z / Ctrl+Y</dt><dd>Undo / redo</dd>
+          <dt>Arrows</dt><dd>Move 1 pt (Shift: 10 pt)</dd>
+          <dt>Esc</dt><dd>Deselect</dd>
+          <dt>PgUp / PgDn</dt><dd>Previous / next page</dd>
+        </dl>
+      </div>
+    </div>
+    <div id="prop-form" style="display:none; flex-direction:column; gap:12px;">
+      <div id="field-props" class="prop-group">
+      <div class="prop-row">
+        <label>Field Name</label>
+        <input type="text" id="prop-name" oninput="updateSelectedProp('name', this.value)" />
+      </div>
+      <div class="prop-row">
+        <label>Fill together with</label>
+        <select id="prop-link" onchange="linkSelectedTo(this.value)" title="Linked boxes share one value: filling any of them fills all"></select>
+        <div class="prop-note" id="prop-link-info"></div>
+      </div>
+      <div class="prop-row">
+        <label>Type</label>
+        <select id="prop-type" onchange="updateSelectedProp('type', this.value)">
+          <option value="text">Text Input</option>
+          <option value="multiline">Multiline Area</option>
+          <option value="checkbox">Checkbox (X)</option>
+        </select>
+      </div>
+      <div class="prop-row">
+        <label>Box Style</label>
+        <select id="prop-style" onchange="updateSelectedProp('style', this.value)">
+          <option value="blue">Blue-ish</option>
+          <option value="discrete">Discrete (Gray, no outline)</option>
+          <option value="plain">Plain (Thin dark outline)</option>
+          <option value="invisible">Invisible</option>
+        </select>
+      </div>
+      <div class="prop-row">
+        <label>Default Value / Checked</label>
+        <input type="text" id="prop-default" placeholder="Empty or true/false" oninput="updateSelectedProp('default', this.value)" />
+      </div>
+      </div>
+      <div id="image-props" class="prop-group" style="display:none;">
+        <div class="prop-row">
+          <label>Image</label>
+          <div class="prop-note" id="prop-image-info"></div>
+        </div>
+        <div class="prop-row">
+          <label>Embed as</label>
+          <select id="prop-compression" onchange="updateSelectedProp('compression', this.value)">
+            <option value="compressed">Compressed (smaller file)</option>
+            <option value="original">Original quality (uncompressed)</option>
+          </select>
+          <div class="prop-note" id="prop-image-size"></div>
+        </div>
+        <button class="btn" onclick="resetImageProportions()" title="Undo stretching: restore the image's own width/height ratio">Reset proportions</button>
+      </div>
+      <button class="btn danger" onclick="deleteSelected()">Delete Box</button>
+    </div>
+  </div>
+</div>

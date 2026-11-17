@@ -1,0 +1,19 @@
+/* Edit Pages view: rotate and crop (mouse selection). */
+.ep-indicator {
+  font-size: 12px;
+  min-width: 48px;
+  text-align: center;
+  color: #e2e4e9;
+}
+.crop-overlay {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  overflow: hidden;  /* keeps the dimming shadow on the page */
+}
+.crop-selection {
+  position: absolute;
+  border: 1.5px dashed #f59e0b;
+  box-shadow: 0 0 0 9999px rgba(15, 16, 18, 0.55);  /* dims everything outside the selection */
+  pointer-events: none;
+}
