@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="16" y="8" width="96" height="112" rx="12" fill="#1e293b"/>
+  <path d="M28 20h52l20 20v68a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#f8fafc"/>
+  <path d="M80 20v20h20z" fill="#cbd5e1"/>
+  <rect x="34" y="54" width="60" height="22" rx="4" fill="#dc2626"/>
+  <text x="64" y="70" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">PDF</text>
+  <rect x="34" y="86" width="36" height="6" rx="3" fill="#64748b"/>
+  <rect x="34" y="98" width="48" height="6" rx="3" fill="#94a3b8"/>
+</svg>

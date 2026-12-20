@@ -23,9 +23,25 @@ def double_spread_pdf():
     return os.path.join(PDF_DIR, "test_double_spread.pdf")
 
 
-@pytest.fixture
-def large_size_pdf():
-    return os.path.join(PDF_DIR, "test_large_size.pdf")
+@pytest.fixture(scope="session")
+def large_size_pdf(tmp_path_factory):
+    """5-page synthetic PDF with text, form boxes (incl. overlapping ones), underlines, and a photo."""
+    path = tmp_path_factory.mktemp("large") / "test_large_size.pdf"
+    pix = _photo_pixmap(600, 400, seed=7)
+    doc = pymupdf.open()
+    for p in range(5):
+        page = doc.new_page(width=612, height=792)
+        page.insert_text((50, 50), f"Synthetic large test page {p + 1}", fontsize=14)
+        # Rectangles including near-duplicates to exercise auto-detect deduplication
+        page.draw_rect(pymupdf.Rect(50, 80, 260, 104), color=(0, 0, 0), width=1)
+        page.draw_rect(pymupdf.Rect(51, 81, 259, 103), color=(0, 0, 0), width=0.5)
+        page.draw_rect(pymupdf.Rect(50, 120, 64, 134), color=(0, 0, 0), width=1)
+        page.draw_rect(pymupdf.Rect(50, 150, 300, 210), color=(0, 0, 0), width=1)
+        page.draw_line(pymupdf.Point(50, 240), pymupdf.Point(250, 240), color=(0, 0, 0), width=1)
+        page.insert_image(pymupdf.Rect(50, 260, 350, 460), pixmap=pix)
+    doc.save(path)
+    doc.close()
+    return str(path)
 
 
 @pytest.fixture

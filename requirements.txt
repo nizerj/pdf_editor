@@ -1,4 +1,6 @@
-# Keep minimum versions in sync with pdf_toolbox/dependencies.py (checked by tests/test_dependencies.py).
+# Runtime dependencies only. For dev/build tools use `pip install -e ".[dev,build]"`.
+# Keep minimum versions in sync with pyproject.toml and pdf_toolbox/dependencies.py
+# (checked by tests/test_dependencies.py).
 # 1.26.1 is the first PyMuPDF with Document.rewrite_images (used by compression);
 # anything older than 1.24.3 does not even provide `import pymupdf`.
 PyMuPDF>=1.26.1
@@ -10,7 +12,3 @@ Pillow>=10.1.0
 pywebview>=6.0
 # pywebview needs a GUI backend: Windows/macOS get theirs automatically, Linux uses Qt.
 pywebview[qt]>=6.0; sys_platform == "linux"
-# Development / build tools (not needed to run the app):
-pytest>=7.0.0
-# Packaging into a standalone executable (6.0 is the first release supporting Python 3.12).
-pyinstaller>=6.0.0

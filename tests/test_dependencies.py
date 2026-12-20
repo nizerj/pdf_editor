@@ -9,11 +9,19 @@ from pdf_toolbox import dependencies as deps
 
 
 def test_minimums_match_requirements_txt():
-    """requirements.txt and REQUIRED + TOOLS list the same packages and minimums."""
+    """requirements.txt matches REQUIRED; pyproject.toml matches REQUIRED + TOOLS."""
     text = (deps.PROJECT_DIR / "requirements.txt").read_text()
     pinned = {name.lower(): ver for name, ver in re.findall(r"^([A-Za-z0-9_.-]+)>=([\d.]+)\s*$", text, re.M)}
+    required = {r.dist.lower(): r.min_version for r in deps.REQUIRED}
+    assert pinned == required
+
+    toml_text = (deps.PROJECT_DIR / "pyproject.toml").read_text()
+    toml_pinned = {
+        name.lower(): ver
+        for name, ver in re.findall(r'^\s*"([A-Za-z0-9_.-]+)>=([\d.]+)"', toml_text, re.M)
+    }
     listed = {r.dist.lower(): r.min_version for r in deps.REQUIRED + deps.TOOLS}
-    assert pinned == listed
+    assert toml_pinned == listed
 
 
 def test_tools_are_only_warnings(monkeypatch):

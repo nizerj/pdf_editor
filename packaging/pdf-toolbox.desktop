@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Toolbox
+Comment=Create fillable PDF forms, embed images, crop/rotate pages, compress, and merge PDFs
+Exec=PDF-Toolbox
+Icon=pdf-toolbox
+Terminal=false
+Categories=Office;Utility;
+MimeType=application/pdf;
+StartupWMClass=PDF-Toolbox

@@ -18,8 +18,8 @@ if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
   fi
 fi
 
-echo "Installing requirements into .venv ..."
-.venv/bin/python -m pip install -r requirements.txt
+echo "Installing package and dev/build extras into .venv ..."
+.venv/bin/python -m pip install -e ".[dev,build]"
 
 echo
 echo "Checking native libraries needed by Qt (Linux) ..."
